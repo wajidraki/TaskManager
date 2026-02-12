@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane style="-fx-background-color: #f0f0f0;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
+    
+    <top>
+        <HBox alignment="CENTER" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+           <children>
+               <Label style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;" text="📝 Binary Academy Task Manager" />
+           </children>
+        </HBox>
+    </top>
+    
+    <left>
+        <VBox prefWidth="300" spacing="10" style="-fx-padding: 15;">
+           <children>
+               <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Add New Task" />
+               
+               <Label text="Title:" />
+               <TextField fx:id="titleField" promptText="Enter task title" />
+               
+               <Label text="Description:" />
+               <TextArea fx:id="descriptionField" prefRowCount="3" promptText="Enter task description" wrapText="true" />
+               
+               <Label text="Priority:" />
+               <ComboBox fx:id="priorityCombo" prefWidth="200" />
+               
+               <CheckBox fx:id="completedCheck" text="Mark as completed" />
+               
+               <Button maxWidth="Infinity" onAction="#handleAddTask" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;" text="Add Task" />
+               
+               <Separator />
+               
+               <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Task Actions" />
+               
+               <Button maxWidth="Infinity" onAction="#handleEditTask" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;" text="Edit Selected" />
+               
+               <Button maxWidth="Infinity" onAction="#handleMarkComplete" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;" text="Mark Complete" />
+               
+               <Button maxWidth="Infinity" onAction="#handleDeleteTask" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;" text="Delete Selected" />
+               
+               <Separator />
+               
+               <Button maxWidth="Infinity" onAction="#handleShowCompleted" style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;" text="Show Completed" />
+               
+               <Button maxWidth="Infinity" onAction="#handleClearAll" style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;" text="Clear All Tasks" />
+           </children>
+        </VBox>
+    </left>
+    
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+           <children>
+               <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Task List" />
+               
+               <ListView fx:id="taskListView" VBox.vgrow="ALWAYS">
+                   <cellFactory>
+                    <!--<fx:factory type="javafx.scene.control.cell.CheckBoxListCell" />-->
+                </cellFactory>
+               </ListView>
+           </children>
+        </VBox>
+    </center>
+    
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+           <children>
+               <Label fx:id="statusLabel" style="-fx-font-weight: bold;" text="Tasks: 0 | Completed: 0 | Pending: 0" />
+           </children>
+        </HBox>
+    </bottom>
+</BorderPane>
